@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Planificación estratégica en 5 pasos</title>
+<meta name="description" content="Esquema interactivo de las cinco etapas de planificación estratégica del proyecto educomunicativo Misión Amazonas.">
+<link rel="stylesheet" href="/base.css">
+<style>
+.core{display:flex;justify-content:center;position:relative;z-index:2}
+.core .box{background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-hi);font-weight:700}
+.core .box small{background:rgba(255,255,255,.14);padding:3px 10px;border-radius:999px;font-weight:600;font-size:11.5px}
+.bus{position:relative;height:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bus:before{content:"";position:absolute;left:50%;top:0;height:22px;width:2px;background:#c9d4e3;transform:translateX(-1px)}
+.bus:after{content:"";position:absolute;top:21px;left:10%;right:10%;height:2px;background:#c9d4e3;transform-origin:center;animation:busx .9s var(--ease) both}
+.bus i{position:relative;display:block}
+.bus i:before{content:"";position:absolute;left:50%;top:21px;width:2px;height:23px;background:#c9d4e3;transform:translateX(-1px);transform-origin:top;animation:drop .5s var(--ease) both;animation-delay:.7s;transition:background .3s}
+.bus i.on:before{background:var(--gold);width:3px}
+@keyframes busx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drop{from{transform:translateX(-1px) scaleY(0)}to{transform:translateX(-1px) scaleY(1)}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{padding:16px 16px 14px;cursor:pointer;position:relative;border-top:4px solid var(--c);outline:none}
+.step:focus-visible{box-shadow:0 0 0 3px rgba(46,109,180,.35)}
+.step.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--shadow-hi)}
+.step .hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.step .k{font-size:11px;color:var(--muted);font-weight:600}
+.step h3{margin:0;font-size:15px;line-height:1.2;color:var(--ink)}
+.step ul{margin:0;padding:0;list-style:none;font-size:12.6px;color:var(--slate)}
+.step li{position:relative;padding-left:12px;margin:5px 0}
+.step li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.step li b{color:var(--ink)}
+.step .wk{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--slate);background:#eef2f7;padding:3px 9px;border-radius:999px}
+.detail{margin-top:18px;padding:20px 22px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.detail h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
+.detail .lead{font-size:13px;color:var(--muted);margin-bottom:12px}
+.prod{background:var(--gold-soft);border:1px solid #ecdcb4;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#6d531a;margin-top:12px}
+.prod b{color:#5a4413}
+.dl{font-size:13.5px;color:var(--slate)}
+.dl div{padding:7px 0;border-bottom:1px dashed var(--line)}
+.dl div:last-child{border-bottom:0}
+.dl b{color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{font:600 12.5px Inter;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.25s}
+.nav button:hover{background:var(--navy);color:#fff}
+.gantt{font-size:12px}
+.gantt .row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin:7px 0;transition:opacity .3s}
+.gantt .row.dim{opacity:.35}
+.gantt .lane{position:relative;height:18px;background:repeating-linear-gradient(90deg,#f1f4f8 0 calc(100%/16 - 1px),#fff calc(100%/16 - 1px) calc(100%/16));border-radius:6px}
+.gantt .bar{position:absolute;top:2px;bottom:2px;border-radius:5px;background:var(--c);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;transform-origin:left;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gantt .scale{display:grid;grid-template-columns:150px 1fr;gap:10px;color:var(--muted);font-size:10.5px}
+.gantt .scale div:last-child{display:grid;grid-template-columns:repeat(16,1fr);text-align:center}
+.gantt .lbl{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink)}
+.gantt .lbl i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:10.5px;background:var(--c)}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}.bus{display:none}.detail{grid-template-columns:1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · Sesión 21</div>
+  <header class="top">
+    <h1>Misión Amazonas: <span style="color:var(--gold)">planificación estratégica</span> en 5 pasos</h1>
+    <div class="chips"><span class="chip">EVA para 6.º grado de primaria</span><span class="chip gold">Canvas · Classroom · Genially</span></div>
+  </header>
+
+  <div class="core"><div class="box">Núcleo: EVA Misión Amazonas <small>Kuntur, Guardián de Amazonas</small></div></div>
+  <div class="bus" id="links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <section class="steps" id="steps" aria-label="Cinco pasos de planificación"></section>
+
+  <section class="detail card" id="detail" aria-live="polite">
+    <div>
+      <h2 id="dTitle"></h2>
+      <div class="lead" id="dLead"></div>
+      <div class="dl" id="dList"></div>
+      <div class="prod" id="dProd"></div>
+      <div class="nav"><button id="prev">← Paso anterior</button><button id="next">Paso siguiente →</button></div>
+    </div>
+    <div>
+      <div style="font-weight:700;color:var(--navy);margin-bottom:2px">Cronograma referencial</div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px">Semanas del semestre 2026-II · selecciona un paso para resaltarlo</div>
+      <div class="gantt" id="gantt"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Responsables del EVA: <b>Cristopher Yucef Mestanza Alvarado</b> y <b>Max Franco Zumaeta Vasquez</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b> · IV ciclo, 2026-II</span>
+  </footer>
+  <a class="back" href="/">← Ver todos los productos del Tercer Avance</a>
+</div>
+<script src="/ui.js"></script>
+<script>
+const S=[
+ {t:"Diagnóstico e investigación",w:[1,10],items:[["Brecha","identidad cultural y patrimonio en Personal Social."],["Público","6.º grado; ficha de audiencia y hábitos de consumo."],["Problema","pocas experiencias contextualizadas e interactivas."],["Entorno","análisis FODA y PESTEL del proyecto."]],p:"síntesis de la brecha, ficha de audiencia, FODA y PESTEL."},
+ {t:"Definición estratégica",w:[4,10],items:[["Objetivos SMART","del EVA."],["Mensaje central","«Explora, descubre y protege»."],["Narrativa","misión guiada por Kuntur, Guardián de Amazonas."],["Ruta","Descubre → Explora → Participa → Crea → Comprueba."]],p:"objetivos, mensaje central, narrativa y ruta de aprendizaje."},
+ {t:"Medios y tácticas (PESO)",w:[6,14],items:[["Owned","Classroom, Canvas, Genially y NotebookLM."],["Shared","QR, enlaces y debates entre pares."],["Earned","difusión a docentes (propuesto)."],["Paid","no aplica, sin presupuesto."]],p:"matriz PESO con medios utilizados y propuestos."},
+ {t:"Plan operativo y recursos",w:[6,12],items:[["Módulos","Conocemos Amazonas, Kuélap, Gocta, Nuestra cultura y Misión final."],["Producción","materiales, juegos, videos, tareas y rúbricas."],["Matriz RACI","por paso."],["Recursos","plataformas gratuitas."]],p:"EVA en Classroom y Canvas, diagrama de Gantt y RACI."},
+ {t:"Medición y contingencia",w:[9,16],items:[["KPIs","módulos completados, debates, cuestionarios y rúbricas."],["Seguimiento","semanal de participación."],["Bitácora","de dificultades técnicas."],["Contingencia","Classroom como respaldo y enlaces alternos."]],p:"matriz de indicadores y plan de contingencia."}
+];
+const steps=document.getElementById('steps'), links=document.getElementById('links'), gantt=document.getElementById('gantt');
+let cur=0;
+S.forEach((s,i)=>{
+  const el=document.createElement('article');
+  el.className='step card c'+(i+1); el.tabIndex=0; el.setAttribute('data-tilt',''); el.setAttribute('role','button');
+  el.innerHTML=`<div class="hd"><span class="num bg-c">${i+1}</span><div><div class="k">Paso ${i+1}</div><h3>${s.t}</h3></div></div>
+  <ul>${s.items.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ul><span class="wk">Semanas ${s.w[0]} a ${s.w[1]}</span>`;
+  el.addEventListener('click',()=>select(i)); el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}});
+  steps.appendChild(el);
+});
+gantt.innerHTML=`<div class="scale"><div></div><div>${Array.from({length:16},(_,k)=>`<span>S${k+1}</span>`).join('')}</div></div>`+
+ S.map((s,i)=>`<div class="row c${i+1}" id="g${i}"><div class="lbl"><i>${i+1}</i>${s.t.replace(' y recursos','').replace(' e investigación','')}</div><div class="lane"><div class="bar" style="left:${(s.w[0]-1)/16*100}%;width:${(s.w[1]-s.w[0]+1)/16*100}%;animation-delay:${i*120}ms">S${s.w[0]}–S${s.w[1]}</div></div></div>`).join('');
+function select(i){
+  cur=i;
+  document.querySelectorAll('.step').forEach((e,k)=>e.classList.toggle('on',k===i));
+  document.querySelectorAll('#links i').forEach((p,k)=>p.classList.toggle('on',k===i));
+  document.querySelectorAll('.gantt .row').forEach((r,k)=>r.classList.toggle('dim',k!==i));
+  const s=S[i];
+  document.getElementById('dTitle').textContent=`Paso ${i+1} · ${s.t}`;
+  document.getElementById('dLead').textContent=`Se desarrolla entre la semana ${s.w[0]} y la semana ${s.w[1]} del semestre 2026-II.`;
+  document.getElementById('dList').innerHTML=s.items.map(x=>`<div><b>${x[0]}:</b> ${x[1]}</div>`).join('');
+  document.getElementById('dProd').innerHTML=`<b>Producto del paso:</b> ${s.p}`;
+}
+document.getElementById('prev').onclick=()=>select((cur+4)%5);
+document.getElementById('next').onclick=()=>select((cur+1)%5);
+select(0); MA.tilt(); MA.stagger('.step',80);
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Matriz de roles de comunicación</title>
+<meta name="description" content="Matriz interactiva de roles de comunicación del proyecto educomunicativo Misión Amazonas.">
+<link rel="stylesheet" href="/base.css">
+<style>
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.person{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;border:1px solid var(--line)}
+.person .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy);flex:none}
+.person.max .av{background:var(--blue2)}.person.both .av{background:linear-gradient(135deg,var(--navy) 50%,var(--blue2) 50%)}
+.person b{display:block;font-size:14px}.person small{color:var(--muted);font-size:12px}
+.person.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--shadow-hi)}
+.wrap2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.role{padding:0;overflow:hidden;border-left:4px solid var(--c);margin-bottom:10px}
+.role summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer}
+.role summary::-webkit-details-marker{display:none}
+.role summary h3{margin:0;font-size:14.5px;flex:1}
+.role summary:after{content:"+";font-weight:700;color:var(--muted);font-size:18px;transition:transform .3s}
+.role[open] summary:after{transform:rotate(45deg)}
+.role .body{padding:0 16px 14px 56px;font-size:13px;color:var(--slate)}
+.role ul{margin:0 0 10px;padding-left:16px}.role li{margin:4px 0}
+.role .who{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.role .who span{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef2f7;color:var(--ink)}
+.role .who span.hl{background:var(--gold-soft);color:#7a5c1c;box-shadow:0 0 0 1px #ecdcb4}
+.role .chs{display:flex;gap:6px;flex-wrap:wrap}
+.role .chs span{font-size:11.5px;padding:3px 9px;border-radius:6px;background:#f3f6fa;border:1px solid var(--line)}
+.role.fade{opacity:.35}.role{transition:opacity .3s,box-shadow .3s}
+.matrix{padding:16px 16px 10px;overflow:auto}
+.matrix h2{margin:0 0 4px;font-size:16px;color:var(--navy)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--muted);font-weight:700;vertical-align:bottom}
+th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:118px;white-space:nowrap}
+td.r{text-align:left;font-weight:600;color:var(--ink);white-space:nowrap}
+td .dot{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);opacity:.9;transition:transform .2s}
+tr:hover td{background:#f7f9fc}
+td.hc{background:var(--gold-soft)!important}
+td:hover .dot{transform:scale(1.3)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:980px){.wrap2{grid-template-columns:1fr}.people{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · Sesión 22</div>
+  <header class="top">
+    <h1>Matriz de roles de comunicación<span class="sub">Proyecto educomunicativo Misión Amazonas</span></h1>
+    <div class="chips"><span class="chip">EVA para 6.º grado de primaria</span><span class="chip gold">Canvas · Google Classroom · Genially</span></div>
+  </header>
+  <div class="intro">El EVA fue desarrollado por <b>Cristopher Yucef Mestanza Alvarado</b> y <b>Max Franco Zumaeta Vasquez</b>, quienes asumieron de forma compartida los roles de gestión estratégica, producción pedagógica, mediación, evaluación y soporte. Selecciona a un integrante para ver sus responsabilidades.</div>
+
+  <section class="people" id="people">
+    <div class="person card lift" data-p="Cristopher Mestanza"><span class="av">CM</span><div><b>Cristopher Yucef Mestanza Alvarado</b><small>Docente del EVA</small></div></div>
+    <div class="person card lift max" data-p="Max Zumaeta"><span class="av">MZ</span><div><b>Max Franco Zumaeta Vasquez</b><small>Docente del EVA</small></div></div>
+    <div class="person card lift both on" data-p="Ambos"><span class="av"></span><div><b>Equipo completo</b><small>Todos los roles</small></div></div>
+  </section>
+  <div class="filters" id="fC"><span class="lbl">Tipo de rol:</span></div>
+
+  <div class="wrap2">
+    <section id="roles"></section>
+    <section class="matrix card">
+      <h2>Roles y canales asignados</h2>
+      <div class="muted" style="font-size:12px;margin-bottom:8px">Pasa el cursor sobre una fila o columna para seguir la relación.</div>
+      <table id="mx"></table>
+      <div class="note" id="sum"></div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>Responsables: <b>Cristopher Mestanza</b> y <b>Max Zumaeta</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b> · IV ciclo, 2026-II</span>
+  </footer>
+  <a class="back" href="/">← Ver todos los productos del Tercer Avance</a>
+</div>
+<script src="/ui.js"></script>
+<script>
+const P=["Cristopher Mestanza","Max Zumaeta"];
+const RO=[
+ {n:"Coordinación estratégica de educomunicación",t:"Gestión estratégica",c:"c1",r:["Definir la narrativa de Kuntur y la ruta de aprendizaje.","Alinear el lenguaje con las competencias de Personal Social.","Revisar la planificación (cinco pasos y Gantt) y ajustarla."],ch:["Todos los canales (supervisión)"]},
+ {n:"Diseño y curaduría de contenidos",t:"Producción pedagógica",c:"c2",r:["Seleccionar la información sobre Kuélap, Gocta y la cultura de Amazonas.","Adaptarla al lenguaje de 6.º grado.","Organizar los cinco módulos y sus materiales."],ch:["Google Classroom","Canvas LMS"]},
+ {n:"Producción audiovisual",t:"Producción pedagógica",c:"c2",r:["Configurar en NotebookLM el formato y las indicaciones de los videos.","Revisar la claridad del contenido y de los recursos visuales."],ch:["Videos educativos"]},
+ {n:"Producción de recursos interactivos",t:"Producción pedagógica",c:"c2",r:["Diseñar los juegos de Genially y los prototipos de videojuego.","Preparar los enlaces y los códigos QR de acceso."],ch:["Genially","Videojuegos","Códigos QR"]},
+ {n:"Mediación y acompañamiento",t:"Mediación directa",c:"c3",r:["Presentar los contenidos como docentes del EVA.","Moderar los foros de debate y responder consultas.","Conducir la sala de BigBlueButton."],ch:["Foros de Canvas","«Pregúntale a Kuntur»","BigBlueButton"]},
+ {n:"Evaluación y retroalimentación",t:"Evaluación",c:"c5",r:["Elaborar cuestionarios con retroalimentación, tareas creativas y rúbricas.","Registrar el nivel de logro de cada estudiante."],ch:["Canvas LMS","Google Classroom"]},
+ {n:"Soporte técnico y revisión de plataformas",t:"Soporte técnico",c:"c4",r:["Probar el EVA desde la vista de estudiante.","Revisar accesos, enlaces, QR y calendario.","Registrar y resolver incidencias."],ch:["Todas las plataformas"]}
+];
+const SH=["Coordinación estratégica","Diseño y curaduría","Producción audiovisual","Recursos interactivos","Mediación y acompañamiento","Evaluación y retroalimentación","Soporte técnico"];
+const CH=["Google Classroom","Canvas LMS","Foros de Canvas","«Pregúntale a Kuntur»","BigBlueButton","Videos educativos","Genially","Videojuegos","Códigos QR"];
+const covers=(ro,ch)=>ro.ch.includes(ch)||ro.ch[0].startsWith("Todos")||ro.ch[0].startsWith("Todas");
+let person="Ambos", type="Todos";
+const box=document.getElementById('roles');
+RO.forEach((ro,i)=>{const d=document.createElement('details'); d.className='role card '+ro.c; if(i<2)d.open=true;
+ d.innerHTML=`<summary><span class="num bg-c">${i+1}</span><h3>${ro.n}</h3><span class="tag" style="background:var(--c)">${ro.t}</span></summary>
+ <div class="body"><ul>${ro.r.map(x=>`<li>${x}</li>`).join('')}</ul><div class="who">${P.map(p=>`<span data-p="${p}">${p}</span>`).join('')}</div><div class="chs">${ro.ch.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+ box.appendChild(d);});
+const mx=document.getElementById('mx');
+mx.innerHTML=`<thead><tr><th style="text-align:left">Rol</th>${CH.map((c,j)=>`<th class="v" data-j="${j}">${c}</th>`).join('')}</tr></thead><tbody>${RO.map((ro,i)=>`<tr data-i="${i}"><td class="r">${i+1}. ${SH[i]}</td>${CH.map((c,j)=>`<td data-j="${j}" class="${ro.c}" title="${ro.n} · ${c}">${covers(ro,c)?'<span class="dot"></span>':''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+mx.addEventListener('mouseover',e=>{const td=e.target.closest('td,th'); if(!td)return; const j=td.dataset.j; mx.querySelectorAll('td').forEach(c=>c.classList.toggle('hc',j!==undefined&&c.dataset.j===j));});
+mx.addEventListener('mouseleave',()=>mx.querySelectorAll('td').forEach(c=>c.classList.remove('hc')));
+const types=["Todos",...new Set(RO.map(r=>r.t))]; const fC=document.getElementById('fC');
+types.forEach(t=>{const b=document.createElement('button'); b.className='fbtn'+(t===type?' on':''); b.textContent=t; b.onclick=()=>{type=t; fC.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b)); apply();}; fC.appendChild(b);});
+document.querySelectorAll('.person').forEach(p=>p.onclick=()=>{person=p.dataset.p; document.querySelectorAll('.person').forEach(x=>x.classList.toggle('on',x===p)); apply();});
+function apply(){let n=0; document.querySelectorAll('.role').forEach((d,i)=>{const ok=type==="Todos"||RO[i].t===type; d.classList.toggle('fade',!ok); if(ok){n++; if(person!=="Ambos")d.open=true;} d.querySelectorAll('.who span').forEach(s=>s.classList.toggle('hl',person!=="Ambos"&&s.dataset.p===person));});
+ mx.querySelectorAll('tbody tr').forEach((tr,i)=>tr.style.opacity=(type==="Todos"||RO[i].t===type)?1:.3);
+ document.getElementById('sum').textContent= person==="Ambos" ? `${RO.length} roles compartidos por los dos integrantes del equipo.` : `${person} participa en ${n} de ${n} roles mostrados; todos se asumieron en conjunto y las decisiones principales se tomaron entre ambos.`;}
+apply(); MA.stagger('.role',70);
+</script>
+</body>
+</html>

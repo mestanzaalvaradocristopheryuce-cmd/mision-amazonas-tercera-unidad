@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Diagrama de Gantt</title>
+<meta name="description" content="Diagrama de Gantt interactivo de la planificación estratégica del proyecto educomunicativo Misión Amazonas, semestre 2026-II.">
+<link rel="stylesheet" href="/base.css">
+<style>
+.board{padding:20px 22px 16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
+.weeks,.row{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center}
+.weeks .w{display:grid;grid-template-columns:repeat(16,1fr)}
+.weeks .w span{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:6px 0;border-radius:6px;cursor:pointer;transition:.2s}
+.weeks .w span:hover,.weeks .w span.on{background:var(--gold-soft);color:#8a6a22}
+.row{padding:8px 0;border-top:1px solid var(--line)}
+.row .lbl{display:flex;gap:10px;align-items:center;cursor:pointer}
+.row .lbl b{font-size:13.5px;color:var(--ink);line-height:1.2}
+.row .lbl small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.lane{position:relative;height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,#f3f6fa 0 calc(100%/16 - 1px),#fff calc(100%/16 - 1px) calc(100%/16))}
+.bar{position:absolute;top:5px;bottom:5px;border-radius:7px;background:var(--c);color:#fff;font:700 11.5px Inter;display:flex;align-items:center;justify-content:space-between;padding:0 10px;cursor:pointer;transform-origin:left;animation:grow 1s var(--ease) both;box-shadow:0 2px 6px rgba(19,41,75,.18);transition:filter .25s,transform .25s,box-shadow .25s}
+.bar:hover{filter:brightness(1.08);box-shadow:0 6px 16px rgba(19,41,75,.25)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.row.dim{opacity:.32}.row{transition:opacity .3s}
+.row.sel .bar{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--gold);pointer-events:none;transition:left .35s var(--ease);z-index:3}
+.marker:after{content:attr(data-w);position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font:700 10px Inter;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.lanes{position:relative}
+.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:16px}
+.info{padding:18px 20px}
+.info h2{margin:0 0 2px;font-size:18px;color:var(--navy)}
+.info .muted{font-size:12.5px;margin-bottom:10px}
+.info ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--slate)}
+.info li{margin:5px 0}.info li b{color:var(--ink)}
+.prod{background:var(--gold-soft);border:1px solid #ecdcb4;border-radius:10px;padding:10px 14px;font-size:13px;color:#6d531a;margin-top:12px}
+.week{padding:18px 20px}
+.week h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.week .chipset{display:flex;flex-wrap:wrap;gap:8px}
+.week .p{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:9px;background:#f3f6fa;color:var(--ink)}
+.week .p i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.weeks,.row{grid-template-columns:120px 1fr}.row .lbl small{display:none}.panel{grid-template-columns:1fr}.bar span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · Sesión 21</div>
+  <header class="top">
+    <h1>Diagrama de Gantt<span class="sub">Planificación estratégica educomunicativa · Misión Amazonas</span></h1>
+    <div class="chips"><span class="chip">Semestre 2026-II · 16 semanas</span><span class="chip gold">Canvas · Google Classroom · Genially</span></div>
+  </header>
+  <div class="intro">Selecciona una <b>fase</b> para ver sus acciones y su producto, o una <b>semana</b> para saber qué fases están activas en ese momento del semestre.</div>
+
+  <section class="board card">
+    <div class="weeks"><div class="muted" style="font-size:12px;font-weight:700">Fases</div><div class="w" id="wk"></div></div>
+    <div class="lanes" id="lanes"></div>
+  </section>
+
+  <section class="panel">
+    <div class="info card" aria-live="polite">
+      <h2 id="iT"></h2><div class="muted" id="iW"></div>
+      <ul id="iL"></ul>
+      <div class="prod" id="iP"></div>
+    </div>
+    <div class="week card" aria-live="polite">
+      <h3 id="wT"></h3>
+      <div class="chipset" id="wL"></div>
+      <div class="hint">El marcador dorado indica la semana seleccionada. Puedes moverlo con las flechas ← → del teclado.</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Responsables: <b>Cristopher Yucef Mestanza Alvarado</b> y <b>Max Franco Zumaeta Vasquez</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b> · IV ciclo, 2026-II</span>
+  </footer>
+  <a class="back" href="/">← Ver todos los productos del Tercer Avance</a>
+</div>
+<script src="/ui.js"></script>
+<script>
+const F=[
+ {t:"Diagnóstico e investigación",w:[1,10],a:[["Brecha","identidad cultural en Personal Social."],["Público","6.º grado, ficha de audiencia y hábitos."],["Problema","pocas experiencias interactivas."],["Entorno","análisis FODA y PESTEL."]],p:"síntesis de la brecha, ficha de audiencia, FODA y PESTEL."},
+ {t:"Definición estratégica",w:[4,10],a:[["Objetivos SMART","del EVA."],["Mensaje","«Explora, descubre y protege»."],["Narrativa","misión guiada por Kuntur."],["Ruta","Descubre → Explora → Participa → Crea → Comprueba."]],p:"objetivos, mensaje central, narrativa y ruta de aprendizaje."},
+ {t:"Matriz de medios y tácticas (PESO)",w:[6,14],a:[["Owned","Classroom, Canvas, Genially, NotebookLM."],["Shared","QR, enlaces y debates entre pares."],["Earned","difusión a docentes (propuesto)."],["Paid","no aplica, sin presupuesto."]],p:"matriz PESO con medios utilizados y propuestos."},
+ {t:"Plan operativo y gestión de recursos",w:[6,12],a:[["5 módulos","Amazonas, Kuélap, Gocta, Nuestra cultura, Misión final."],["Producción","materiales, juegos, videos y rúbricas."],["Matriz RACI","por paso."],["Recursos","plataformas gratuitas."]],p:"EVA en Classroom y Canvas, diagrama de Gantt y RACI."},
+ {t:"Medición, indicadores y contingencia",w:[9,16],a:[["KPIs","módulos, debates, cuestionarios y rúbricas."],["Seguimiento","semanal de participación."],["Bitácora","de dificultades técnicas."],["Contingencia","Classroom como respaldo."]],p:"matriz de indicadores y plan de contingencia."}
+];
+const wk=document.getElementById('wk'), lanes=document.getElementById('lanes');
+for(let i=1;i<=16;i++){const s=document.createElement('span');s.textContent='S'+i;s.onclick=()=>setWeek(i);wk.appendChild(s);}
+F.forEach((f,i)=>{
+  const r=document.createElement('div'); r.className='row c'+(i+1); r.id='r'+i;
+  r.innerHTML=`<div class="lbl"><span class="num bg-c">${i+1}</span><div><b>${f.t}</b><small>Semanas ${f.w[0]} a ${f.w[1]}</small></div></div>
+  <div class="lane"><div class="bar" style="left:${(f.w[0]-1)/16*100}%;width:${(f.w[1]-f.w[0]+1)/16*100}%;animation-delay:${i*130}ms" title="${f.t}: semanas ${f.w[0]}–${f.w[1]}"><span>S${f.w[0]}–S${f.w[1]}</span><span>${f.w[1]-f.w[0]+1} sem.</span></div></div>`;
+  r.querySelector('.lbl').onclick=()=>pick(i); r.querySelector('.bar').onclick=()=>pick(i);
+  lanes.appendChild(r);
+});
+const mk=document.createElement('div'); mk.className='marker'; lanes.appendChild(mk);
+let curW=7;
+function placeMarker(){const lane=document.querySelector('.lane'); const lr=lane.getBoundingClientRect(), pr=lanes.getBoundingClientRect(); mk.style.left=(lr.left-pr.left+lr.width*((curW-.5)/16))+'px'; mk.dataset.w='Semana '+curW;}
+function setWeek(w){curW=Math.max(1,Math.min(16,w)); wk.querySelectorAll('span').forEach((s,k)=>s.classList.toggle('on',k===curW-1)); placeMarker();
+  const act=F.map((f,i)=>({f,i})).filter(x=>curW>=x.f.w[0]&&curW<=x.f.w[1]);
+  document.getElementById('wT').textContent=`Semana ${curW}: ${act.length} ${act.length===1?'fase activa':'fases activas'}`;
+  document.getElementById('wL').innerHTML=act.map(x=>`<span class="p c${x.i+1}"><i></i>${x.f.t}</span>`).join('');}
+function pick(i){F.forEach((_,k)=>{const r=document.getElementById('r'+k); r.classList.toggle('dim',k!==i); r.classList.toggle('sel',k===i);});
+  const f=F[i]; document.getElementById('iT').textContent=`Fase ${i+1} · ${f.t}`;
+  document.getElementById('iW').textContent=`Del inicio de la semana ${f.w[0]} al cierre de la semana ${f.w[1]} · ${f.w[1]-f.w[0]+1} semanas`;
+  document.getElementById('iL').innerHTML=f.a.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('');
+  document.getElementById('iP').innerHTML=`<b>Producto:</b> ${f.p}`;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')setWeek(curW+1); if(e.key==='ArrowLeft')setWeek(curW-1);});
+window.addEventListener('resize',placeMarker);
+pick(0); setTimeout(()=>setWeek(7),60);
+</script>
+</body>
+</html>

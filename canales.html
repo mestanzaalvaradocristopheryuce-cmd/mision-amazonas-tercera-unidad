@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Matriz de canales de comunicación</title>
+<meta name="description" content="Matriz interactiva de canales de comunicación del proyecto educomunicativo Misión Amazonas.">
+<link rel="stylesheet" href="/base.css">
+<style>
+.layout{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ch{padding:14px 16px;cursor:pointer;border-left:4px solid var(--c);outline:none;position:relative}
+.ch:focus-visible{box-shadow:0 0 0 3px rgba(46,109,180,.35)}
+.ch.on{box-shadow:0 0 0 2px var(--c),var(--shadow-hi)}
+.ch.hide{display:none}
+.ch .hd{display:flex;gap:10px;align-items:center}
+.ch h3{margin:0;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.ch .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ch p{margin:8px 0 0;font-size:12.5px;color:var(--slate)}
+.ch .when{font-size:11.5px;color:var(--muted);margin-top:6px}
+.detail{position:sticky;top:16px;padding:20px}
+.detail .hd{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.detail h2{margin:0;font-size:18px;color:var(--navy);line-height:1.2}
+.detail .f{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.detail .f small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.detail .f div{font-size:13.5px;color:var(--ink)}
+.obs{background:var(--gold-soft);border:1px solid #ecdcb4;border-radius:10px;padding:10px 12px;color:#6d531a}
+.route{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.route span{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:#eef2f7;color:var(--muted)}
+.route span.on{background:var(--navy);color:#fff}
+.count{font-size:12px;color:var(--muted);margin-left:auto}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.detail{position:static}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · Sesión 22</div>
+  <header class="top">
+    <h1>Matriz de canales de comunicación<span class="sub">Proyecto educomunicativo Misión Amazonas</span></h1>
+    <div class="chips"><span class="chip">EVA para 6.º grado de primaria</span><span class="chip gold">Canvas · Google Classroom · Genially</span></div>
+  </header>
+  <div class="intro">Canales y recursos que forman parte de <b>Misión Amazonas</b>: a quién se dirigen, para qué se usan, en qué momento y cómo se observa su funcionamiento. Filtra por tipo o por etapa de la ruta y selecciona un canal para ver su ficha.</div>
+
+  <div class="filters" id="fT"><span class="lbl">Tipo:</span></div>
+  <div class="filters" id="fE"><span class="lbl">Etapa:</span><span class="count" id="cnt"></span></div>
+
+  <div class="layout">
+    <section class="grid" id="grid"></section>
+    <aside class="detail card" id="det" aria-live="polite"></aside>
+  </div>
+
+  <footer class="foot">
+    <span>Responsables: <b>Cristopher Mestanza</b> y <b>Max Zumaeta</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b> · IV ciclo, 2026-II</span>
+  </footer>
+  <a class="back" href="/">← Ver todos los productos del Tercer Avance</a>
+</div>
+<script src="/ui.js"></script>
+<script>
+const R=["Descubre","Explora","Participa","Crea","Comprueba"];
+const C=[
+ {n:"Google Classroom · Aula «Misión Amazonas»",t:"Aula virtual (LMS)",m:"Digital asincrónico",a:"Estudiantes de 6.º grado y docentes del EVA",w:"Durante todo el desarrollo de los módulos (acceso continuo).",p:"Organizar los módulos y publicar materiales, recursos audiovisuales, tareas y rúbricas en un espacio de acceso sencillo.",o:"Estudiantes inscritos con el código de clase, materiales revisados y tareas entregadas.",e:R},
+ {n:"Canvas LMS · Curso «Misión Amazonas»",t:"Aula virtual (LMS)",m:"Asincrónico, con sala BigBlueButton",a:"Estudiantes de 6.º grado y docentes del EVA",w:"Cada semana, según el calendario de módulos.",p:"Guiar la ruta Descubre → Explora → Participa → Crea → Comprueba con bienvenida, guía de navegación, calendario y apoyo de Kuntur.",o:"Avance por módulo, actividades completadas y consultas a «Pregúntale a Kuntur».",e:R},
+ {n:"Foros de debate argumentativo (Canvas)",t:"Participación",m:"Digital asincrónico",a:"Estudiantes, con moderación de los docentes del EVA",w:"Etapa «Participa» de cada módulo.",p:"Intercambiar opiniones sobre el patrimonio de Amazonas y argumentar con respeto.",o:"Aportes por estudiante, respuestas a compañeros y nivel de argumentación según la rúbrica.",e:["Participa"]},
+ {n:"Videos educativos (NotebookLM)",t:"Audiovisual",m:"Audiovisual asincrónico",a:"Estudiantes de 6.º grado",w:"Etapa «Descubre», al iniciar los módulos.",p:"Presentar la identidad cultural (video corto con Cristopher y Max) y el patrimonio de Amazonas (video largo).",o:"Reproducciones completas y respuestas correctas en las preguntas posteriores.",e:["Descubre"]},
+ {n:"Juegos interactivos en Genially",t:"Interactivo",m:"Digital interactivo (lúdico)",a:"Estudiantes de 6.º grado",w:"Etapa «Explora» de los módulos.",p:"Reforzar el reconocimiento del patrimonio con «Encuentra las parejas» (8 tarjetas) e «Imagen oculta» (5 desafíos).",o:"Partidas completadas y desafíos resueltos.",e:["Explora"]},
+ {n:"Videojuegos educativos",t:"Interactivo",m:"Digital interactivo (narrativo)",a:"Estudiantes de 5.º y 6.º grado",w:"Complemento de los módulos y de la misión final.",p:"Explorar el territorio y la historia de Amazonas con «Kuélap y su historia» y «Amazonas al Tacto IA».",o:"Misiones o escenarios completados y tiempo de juego.",e:["Explora"]},
+ {n:"Tareas creativas y cuestionarios",t:"Actividad y evaluación",m:"Digital asincrónico",a:"Estudiantes, con retroalimentación de los docentes del EVA",w:"Etapas «Crea» y «Comprueba», al cierre de cada módulo.",p:"Crear productos sobre el patrimonio y comprobar aprendizajes con retroalimentación inmediata y rúbricas de 20 puntos.",o:"Trabajos entregados, cuestionarios resueltos y nivel de logro.",e:["Crea","Comprueba"]},
+ {n:"Códigos QR y enlaces directos",t:"Acceso",m:"Puente físico-digital",a:"Estudiantes y docentes",w:"Al presentar cada recurso.",p:"Facilitar el ingreso directo a los prototipos, los juegos y los videos.",o:"Accesos exitosos e incidencias de ingreso reportadas.",e:R}
+];
+const col={"Aula virtual (LMS)":"c1","Participación":"c2","Audiovisual":"c3","Interactivo":"c4","Actividad y evaluación":"c5","Acceso":"c7"};
+let fT="Todos", fE="Todas", cur=0;
+const grid=document.getElementById('grid');
+C.forEach((c,i)=>{const el=document.createElement('article'); el.className='ch card '+col[c.t]; el.tabIndex=0; el.setAttribute('data-tilt',''); el.setAttribute('role','button');
+ el.innerHTML=`<div class="hd"><span class="num bg-c">${i+1}</span><h3>${c.n}</h3></div><div class="tags"><span class="tag" style="background:var(--c)">${c.t}</span><span class="tag ghost">${c.m}</span></div><p>${c.p}</p><div class="when">${c.w}</div>`;
+ el.onclick=()=>pick(i); el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}}; grid.appendChild(el);});
+function chips(id,vals,get,set){const box=document.getElementById(id); vals.forEach(v=>{const b=document.createElement('button'); b.className='fbtn'+(v===get()?' on':''); b.textContent=v; b.onclick=()=>{set(v); box.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b)); apply();}; box.insertBefore(b,box.querySelector('.count'));});}
+chips('fT',["Todos",...Object.keys(col)],()=>fT,v=>fT=v);
+chips('fE',["Todas",...R],()=>fE,v=>fE=v);
+function apply(){let n=0; document.querySelectorAll('.ch').forEach((el,i)=>{const c=C[i]; const ok=(fT==="Todos"||c.t===fT)&&(fE==="Todas"||c.e.includes(fE)); el.classList.toggle('hide',!ok); if(ok)n++;}); document.getElementById('cnt').textContent=`${n} de ${C.length} canales`; const vis=[...document.querySelectorAll('.ch')].findIndex(e=>!e.classList.contains('hide')); if(document.querySelectorAll('.ch')[cur].classList.contains('hide')&&vis>=0)pick(vis);}
+function pick(i){cur=i; document.querySelectorAll('.ch').forEach((e,k)=>e.classList.toggle('on',k===i)); const c=C[i];
+ document.getElementById('det').innerHTML=`<div class="hd ${col[c.t]}"><span class="num bg-c">${i+1}</span><h2>${c.n}</h2></div>
+ <div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${col[c.t]}" style="background:var(--c)">${c.t}</span><span class="tag ghost">${c.m}</span></div>
+ <div class="f"><small>Dirigido a</small><div>${c.a}</div></div>
+ <div class="f"><small>Cuándo se usa</small><div>${c.w}</div><div class="route">${R.map(r=>`<span class="${c.e.includes(r)?'on':''}">${r}</span>`).join('')}</div></div>
+ <div class="f"><small>Para qué lo usamos</small><div>${c.p}</div></div>
+ <div class="f"><small>Cómo se observa su funcionamiento</small><div class="obs">${c.o}</div></div>`;}
+pick(0); apply(); MA.tilt(); MA.stagger('.ch',60);
+</script>
+</body>
+</html>

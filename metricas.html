@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Métricas e indicadores de interacción</title>
+<meta name="description" content="Métricas e indicadores de interacción educomunicativa del proyecto Misión Amazonas.">
+<link rel="stylesheet" href="/base.css">
+<style>
+.dims{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.dim{padding:14px;cursor:pointer;border-top:4px solid var(--c);text-align:left;font:inherit;background:#fff}
+.dim .k{font-size:11px;font-weight:700;color:var(--muted)}
+.dim b{display:block;font-size:14px;color:var(--ink);line-height:1.2;margin:4px 0 8px}
+.dim.on{box-shadow:0 0 0 2px var(--c),var(--shadow-hi);transform:translateY(-3px)}
+.main{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.view{padding:20px 22px}
+.view .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.view h2{margin:0;font-size:20px;color:var(--navy)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col h4{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ind{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:var(--slate);transition:transform .25s,border-color .25s;animation:rv .5s var(--ease) both}
+.ind:hover{transform:translateX(3px);border-color:var(--c)}
+.ind b{color:var(--ink)}
+.where{margin-top:12px;background:var(--gold-soft);border:1px solid #ecdcb4;border-radius:10px;padding:10px 14px;font-size:13px;color:#6d531a}
+.inst{padding:18px}
+.inst h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.it{padding:11px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px;transition:all .3s}
+.it b{font-size:13px;display:block;color:var(--ink)}
+.it small{font-size:12px;color:var(--slate)}
+.it:hover{border-color:var(--gold);background:var(--gold-soft);transform:translateX(3px)}
+.legend{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:1000px){.dims{grid-template-columns:repeat(2,1fr)}.main,.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · Sesión 23</div>
+  <header class="top">
+    <h1>Métricas e indicadores de interacción<span class="sub">Proyecto educomunicativo Misión Amazonas</span></h1>
+    <div class="chips"><span class="chip">EVA para 6.º grado de primaria</span><span class="chip gold">Canvas · Google Classroom · Genially</span></div>
+  </header>
+  <div class="intro">Indicadores preparados para observar la interacción educomunicativa durante la aplicación del EVA: la matriz define <b>qué se medirá, cómo y con qué instrumento</b>. Selecciona una dimensión para ver sus métricas cuantitativas, sus indicadores cualitativos y los instrumentos que la recogen.</div>
+
+  <section class="dims" id="dims"></section>
+  <section class="main">
+    <div class="view card" id="view" aria-live="polite"></div>
+    <aside class="inst card">
+      <h3>Instrumentos para recoger los datos</h3>
+      <div id="inst"></div>
+      <div class="legend">Los cuatro instrumentos se aplican de forma complementaria a las cinco dimensiones.</div>
+    </aside>
+  </section>
+
+  <footer class="foot">
+    <span>Responsables: <b>Cristopher Mestanza</b> y <b>Max Zumaeta</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b> · IV ciclo, 2026-II</span>
+  </footer>
+  <a class="back" href="/">← Ver todos los productos del Tercer Avance</a>
+</div>
+<script src="/ui.js"></script>
+<script>
+const I=[
+ {n:"Análisis de interacción en foros",d:"Mapa de quién responde a quién en los foros de Canvas: comunicación centrada en el docente o distribuida entre pares."},
+ {n:"Rúbricas de competencia",d:"Niveles de desempeño para valorar la argumentación y la calidad de los trabajos."},
+ {n:"Análisis de contenido",d:"Clasificación de los aportes en informativos, emotivos, problematizadores o propositivos."},
+ {n:"Bitácora y autoevaluación",d:"Registro de los docentes del EVA y percepción de los propios estudiantes."}
+];
+const D=[
+ {n:"Dialogicidad y horizontalidad",tag:"Factor relacional",c:"c1",q:[["Ratio de reciprocidad","mensajes iniciados por estudiantes frente a los iniciados por los docentes del EVA."],["Interacción entre pares","porcentaje de respuestas dirigidas a compañeros."]],l:["Retoma y amplía las ideas de sus compañeros.","Propone temas sobre el patrimonio sin esperar la pregunta del docente."],w:"Foros de debate de Canvas",i:[0,2]},
+ {n:"Recepción activa y pensamiento crítico",tag:"Alfabetización mediática",c:"c2",q:[["Frecuencia de cuestionamiento","preguntas sobre el patrimonio por módulo."],["Consumo completo","videos y materiales revisados hasta el final."]],l:["Relaciona Kuélap, Gocta y las tradiciones con su propia comunidad.","Distingue datos verificables de opiniones."],w:"Videos de NotebookLM, cuestionarios y «Pregúntale a Kuntur»",i:[2,3]},
+ {n:"Producción, remix y expresión",tag:"Agencia prosumidora",c:"c3",q:[["Trabajos creados","tareas creativas entregadas por estudiante y formato."],["Ratio consumo/creación","recursos revisados frente a productos propios."]],l:["Elige formatos adecuados para comunicar lo aprendido.","Usa imágenes e información citando su origen."],w:"Tareas creativas y rúbrica de 20 puntos",i:[1,2]},
+ {n:"Clima socioafectivo y cohesión",tag:"Ecosistema relacional",c:"c4",q:[["Tiempo medio de respuesta","horas entre una consulta y su retroalimentación."],["Retención","estudiantes que siguen activos de un módulo al siguiente."]],l:["Trato respetuoso ante el error o la diferencia.","Participación de estudiantes con menor acceso digital."],w:"Registros de Canvas y bitácora de los docentes",i:[0,3]},
+ {n:"Avance y logro de aprendizaje",tag:"Propia del EVA",c:"c5",q:[["Avance por módulos y actividades completadas",""],["Resultados de cuestionarios e interacción con recursos","(juegos, videos y videojuegos)."]],l:["Valoración del patrimonio expresada en debates y trabajos.","Explica con sus palabras lo aprendido en cada módulo."],w:"Canvas LMS, Google Classroom y Genially",i:[1,3]}
+];
+const dims=document.getElementById('dims');
+D.forEach((d,k)=>{const b=document.createElement('button'); b.className='dim card '+d.c; b.setAttribute('data-tilt','');
+ b.innerHTML=`<span class="k">Dimensión ${k+1}</span><b>${d.n}</b><span class="tag" style="background:var(--c)">${d.tag}</span>`; b.onclick=()=>pick(k); dims.appendChild(b);});
+document.getElementById('inst').innerHTML=I.map((x,j)=>`<div class="it" id="in${j}"><b>${x.n}</b><small>${x.d}</small></div>`).join('');
+function pick(k){const d=D[k]; document.querySelectorAll('.dim').forEach((b,j)=>b.classList.toggle('on',j===k));
+ document.getElementById('view').className='view card '+d.c;
+ document.getElementById('view').innerHTML=`<div class="hd"><span class="num bg-c">${k+1}</span><div><h2>${d.n}</h2><span class="tag" style="background:var(--c)">${d.tag}</span></div></div>
+ <div class="cols"><div class="col"><h4>Métricas cuantitativas · ¿cuánto ocurre?</h4>${d.q.map((x,j)=>`<div class="ind" style="animation-delay:${j*80}ms"><b>${x[0]}</b>${x[1]?': '+x[1]:''}</div>`).join('')}</div>
+ <div class="col"><h4>Indicadores cualitativos · ¿cómo ocurre?</h4>${d.l.map((x,j)=>`<div class="ind" style="animation-delay:${120+j*80}ms">${x}</div>`).join('')}</div></div>
+ <div class="where"><b>Dónde se mide:</b> ${d.w}</div>`;
+}
+pick(0); MA.tilt(); MA.stagger('.dim',70);
+</script>
+</body>
+</html>

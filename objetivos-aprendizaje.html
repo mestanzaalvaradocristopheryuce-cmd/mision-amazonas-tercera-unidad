@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Métricas de evaluación de los objetivos de aprendizaje</title>
+<meta name="description" content="Matriz interactiva que vincula los objetivos de aprendizaje de Misión Amazonas con conductas observables, evidencias, métricas, instrumentos y criterios de logro.">
+<link rel="stylesheet" href="/base.css">
+<style>
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.objs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.ob{padding:13px 14px;cursor:pointer;border-top:4px solid var(--c);text-align:left;font:inherit;background:#fff}
+.ob .k{font-size:11px;font-weight:700;color:var(--muted)}
+.ob b{display:block;font-size:13px;color:var(--ink);line-height:1.25;margin-top:4px}
+.ob.on{box-shadow:0 0 0 2px var(--c),var(--shadow-hi);transform:translateY(-3px)}
+.det{padding:20px 22px}
+.abcd{font-size:16.5px;line-height:1.6;color:var(--ink);background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:6px 0 4px}
+.abcd span{border-radius:5px;padding:1px 3px;transition:background .25s,box-shadow .25s;cursor:default}
+.abcd .A{box-shadow:inset 0 -2px 0 #1f4e8c}.abcd .B{box-shadow:inset 0 -2px 0 #c39a3e}.abcd .C{box-shadow:inset 0 -2px 0 #4a5a70}.abcd .D{box-shadow:inset 0 -2px 0 #2e8b57}
+.abcd span.hl{background:#fff3d6}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.keys button{font:600 12px Inter;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.keys i{width:10px;height:10px;border-radius:3px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fd{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;transition:transform .25s,box-shadow .25s}
+.fd:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.fd small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.fd div{font-size:12.8px;color:var(--ink)}
+.fd.gold{background:var(--gold-soft);border-color:#ecdcb4}
+.fd.ok{background:#eef7f1;border-color:#cfe7d8}
+.dash{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--slate)}
+.dash a{font-weight:700;color:var(--blue)}
+.dash .pill{background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.table{display:none;overflow:auto}
+.table table{border-collapse:separate;border-spacing:0;min-width:1100px;font-size:12px}
+.table th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:11.5px}
+.table th:first-child{border-top-left-radius:10px}.table th:last-child{border-top-right-radius:10px}
+.table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;background:#fff;color:var(--ink)}
+.table tr:hover td{background:#f7f9fc}
+.table td:first-child{font-weight:700;color:var(--navy)}
+.showtable .table{display:block}.showtable .cardsview{display:none}
+.notes{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:1100px){.objs{grid-template-columns:repeat(3,1fr)}.fields{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.objs,.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · Sesiones 25 a 27</div>
+  <header class="top">
+    <h1>Métricas de evaluación de los objetivos de aprendizaje<span class="sub">Proyecto educomunicativo Misión Amazonas</span></h1>
+    <div class="chips"><span class="chip">EVA para 6.º grado de primaria</span><span class="chip gold">Modelo ABCD · Audiencia · Conducta · Condición · Grado</span></div>
+  </header>
+  <div class="intro">Cada objetivo se formuló con el modelo <b>ABCD</b> a partir de las metas de cada misión del EVA. Para cada uno se indica la conducta que esperamos observar, la actividad donde ocurre, la evidencia, la métrica, el instrumento, el criterio de logro y el recurso que ya está preparado en Canvas LMS y Google Classroom para medirlo.</div>
+
+  <div class="tabs"><button class="fbtn on" id="vC">Vista por objetivo</button><button class="fbtn" id="vT">Matriz completa</button></div>
+
+  <div class="cardsview">
+    <section class="objs" id="objs"></section>
+    <section class="det card" id="det" aria-live="polite"></section>
+  </div>
+  <section class="table card" id="tbl"></section>
+  <div class="notes">Escala de las rúbricas: 4 criterios de 5 puntos (20 puntos). Las 10 actividades calificadas de Canvas (5 foros y 5 tareas) suman 200 puntos; la equivalencia vigesimal es el total entre 10. Los cierres «Comprueba con Kuntur» ofrecen retroalimentación formativa sin nota.</div>
+
+  <footer class="foot">
+    <span>Responsables: <b>Cristopher Yucef Mestanza Alvarado</b> y <b>Max Franco Zumaeta Vasquez</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b> · IV ciclo, 2026-II</span>
+  </footer>
+  <a class="back" href="/">← Ver todos los productos del Tercer Avance</a>
+</div>
+<script src="/ui.js"></script>
+<script>
+const DASH="https://v3.polymersearch.com/mestanzaalvaradocristopheryuce/mision-amazonas-dashboard";
+const O=[
+ {m:"Misión 1 · Conocemos Amazonas",s:"Ubicar Amazonas y clasificar su patrimonio",c:"c1",
+  abcd:[["A","Los estudiantes de 6.º grado"],["B","ubican Amazonas en el Perú y clasifican un ejemplo de patrimonio natural, uno cultural material y un saber"],["C","a partir del video, el juego «Encuentra las parejas» y la información oficial del módulo,"],["D","con al menos 4 de 5 respuestas correctas y nivel logrado en su ficha."]],
+  co:"Nombra la capital y ubica Amazonas; distingue un lugar natural, una construcción u objeto y un saber, y explica la diferencia.",
+  ac:"1.2 Explora · 1.4 Crea «Mi ficha de explorador de Amazonas» (Canvas) / «Mi Amazonas» (Classroom) · 1.5 Comprueba",
+  ev:"Ficha de explorador (texto, dibujo, audio o video) y respuestas del cuestionario 1.5.",
+  me:"Porcentaje de respuestas correctas en 1.5 y puntaje de la rúbrica en «Reconocimiento de Amazonas» y «Clasificación y explicación».",
+  in:"Cuestionario 1.5 (5 ítems con retroalimentación) y rúbrica de 1.4 (4 criterios × 5 puntos).",
+  cr:"≥ 4 de 5 respuestas correctas y ≥ 15 de 20 puntos en la rúbrica.",
+  re:"Cuestionario configurado en Canvas (New Quizzes) y en Google Forms; rúbrica de 1.4 integrada en Canvas.",
+  db:"Resultados de cuestionarios · Trabajos creados"},
+ {m:"Misión 2 · Descubrimos Kuélap",s:"Reconocer Kuélap y justificar su conservación",c:"c2",
+  abcd:[["A","Los estudiantes de 6.º grado"],["B","reconocen a Kuélap como legado chachapoya y justifican una acción de conservación"],["C","usando el video, el videojuego «Amazonas al Tacto IA» y las fuentes del Ministerio de Cultura,"],["D","con al menos una evidencia del módulo y nivel logrado en su guía de visita."]],
+  co:"Describe rasgos de Kuélap (ubicación, muros, construcciones circulares), separa lo que observa de lo que supone y explica por qué no se retira ninguna piedra.",
+  ac:"2.2 Explora · 2.3 Participa «¿Una piedra pequeña también importa?» · 2.4 Crea «Mi guía para visitar Kuélap con respeto» · 2.5 Comprueba",
+  ev:"Guía de visita responsable, aporte en el foro y respuestas del cuestionario 2.5.",
+  me:"Porcentaje de respuestas correctas en 2.5 y puntaje de la rúbrica en «Comprensión histórica», «Uso de evidencias» y «Cuidado argumentado».",
+  in:"Cuestionario 2.5 y rúbrica de 2.4 «Mi guía para visitar Kuélap con respeto».",
+  cr:"≥ 4 de 5 respuestas correctas y ≥ 15 de 20 puntos, con al menos una evidencia citada.",
+  re:"Cuestionario 2.5 en Canvas y Forms; rúbrica de 2.4 en Canvas y en Classroom (4 criterios, 20 puntos).",
+  db:"Resultados de cuestionarios · Trabajos creados"},
+ {m:"Misión 3 · Exploramos Gocta",s:"Explicar agua, bosque y comunidad",c:"c3",
+  abcd:[["A","Los estudiantes de 6.º grado"],["B","explican la relación entre agua, bosque y comunidad en Gocta y proponen un cuidado responsable"],["C","después de observar el video, el juego «Imagen oculta» y la información de PROMPERÚ,"],["D","con un problema, una acción viable y una forma de comprobar si ayudó."]],
+  co:"Identifica un problema del entorno (por ejemplo, residuos), su consecuencia y una acción posible, y dice cómo sabría que funcionó.",
+  ac:"3.2 Explora · 3.3 Participa «¿Más visitas siempre significan algo mejor?» · 3.4 Crea «Un plan de cuidado para el entorno de Gocta» · 3.5 Comprueba",
+  ev:"Plan de cuidado, aporte en el foro y respuestas del cuestionario 3.5.",
+  me:"Porcentaje de respuestas correctas en 3.5 y puntaje en «Problema y consecuencia», «Acciones viables» y «Seguimiento y claridad».",
+  in:"Cuestionario 3.5 y rúbrica de 3.4 «Un plan de cuidado para el entorno de Gocta».",
+  cr:"≥ 4 de 5 respuestas correctas y ≥ 15 de 20 puntos; el plan incluye seguimiento.",
+  re:"Cuestionario 3.5 en Canvas y Forms; rúbrica de 3.4 en Canvas y en Classroom.",
+  db:"Resultados de cuestionarios · Trabajos creados"},
+ {m:"Misión 4 · Nuestra cultura",s:"Valorar saberes y respetar su procedencia",c:"c4",
+  abcd:[["A","Los estudiantes de 6.º grado"],["B","valoran un saber transmitido entre generaciones y respetan su procedencia"],["C","a partir de la cerámica de Huancas, los saberes awajún o un relato de su comunidad compartido con permiso,"],["D","nombrando la fuente y explicando por qué debe conservarse."]],
+  co:"Nombra la expresión cultural, quién la practica y de dónde procede; explica su valor sin mezclar prácticas de pueblos distintos.",
+  ac:"4.2 Explora · 4.3 Participa «¿Basta una fotografía para conservar una tradición?» · 4.4 Crea «Una voz de mi familia o comunidad» · 4.5 Comprueba",
+  ev:"Producto «Una voz de mi familia o comunidad», aporte en el foro y respuestas del cuestionario 4.5.",
+  me:"Puntaje en «Reconocimiento cultural», «Escucha y fuente» y «Valoración»; porcentaje de productos que identifican la fuente; resultado del cuestionario 4.5.",
+  in:"Rúbrica de 4.4, cuestionario 4.5 y análisis de contenido de los aportes.",
+  cr:"≥ 15 de 20 puntos, fuente identificada y ≥ 4 de 5 respuestas correctas.",
+  re:"Rúbrica de 4.4 en Canvas y Classroom; cuestionario 4.5 en Canvas y Forms.",
+  db:"Trabajos creados · Resultados de cuestionarios"},
+ {m:"Misión final · Guardianes de Amazonas",s:"Proponer una campaña de cuidado",c:"c5",
+  abcd:[["A","Los estudiantes de 6.º grado"],["B","integran lo aprendido en una campaña para cuidar un patrimonio natural o cultural de Amazonas"],["C","y la mejoran con la sugerencia de un compañero en el «Consejo de guardianes»,"],["D","con razones, dos acciones y una forma de seguimiento."]],
+  co:"Elige qué cuidar, explica por qué, propone acciones seguras y realizables, y muestra qué cambió después del consejo recibido.",
+  ac:"5.2 Explora · 5.3 Participa «Consejo de guardianes» · 5.4 Crea «Mi campaña Guardianes de Amazonas» · 5.5 Comprueba",
+  ev:"Campaña final (afiche, historieta, audio, video u otro formato) y aporte en el consejo de guardianes.",
+  me:"Puntaje en «Propuesta y seguimiento» y «Comunicación y mejora»; porcentaje de campañas que incorporan la sugerencia de un compañero; resultado del cuestionario 5.5.",
+  in:"Rúbrica de 5.4, rúbrica «Dialogamos con razones» y cuestionario 5.5.",
+  cr:"≥ 15 de 20 puntos y evidencia de mejora a partir del aporte de un compañero.",
+  re:"Rúbrica de 5.4 en Canvas y Classroom; foro 5.3 y cuestionario 5.5 configurados.",
+  db:"Trabajos creados · Reciprocidad en foros"},
+ {m:"Transversal · Participa en los cinco foros",s:"Argumentar y dialogar con sus pares",c:"c6",
+  abcd:[["A","Los estudiantes de 6.º grado"],["B","expresan una opinión con una razón y un ejemplo, y responden a un compañero retomando su idea"],["C","en los foros de la etapa Participa de cada módulo,"],["D","con nivel logrado en la rúbrica y al menos una respuesta a un compañero por foro."]],
+  co:"Usa la estructura «Pienso que… porque… Por ejemplo…», retoma la idea de otro y propone algo nuevo con respeto.",
+  ac:"1.3 · 2.3 · 3.3 · 4.3 · 5.3 Participa (Canvas) y preguntas de debate en Classroom",
+  ev:"Aportes iniciales y respuestas a compañeros en los cinco foros.",
+  me:"Porcentaje de foros con aporte inicial y respuesta a un compañero; puntaje en la rúbrica; tipo de aporte (informativo, emotivo, problematizador o propositivo).",
+  in:"Rúbrica «Dialogamos con razones» (Opinión · Razón y evidencia · Diálogo · Respeto y claridad) y análisis de interacción en foros.",
+  cr:"≥ 15 de 20 puntos y al menos una respuesta a un compañero en cada foro.",
+  re:"5 foros calificados en Canvas que exigen publicar antes de ver respuestas, y 5 preguntas de debate en Classroom.",
+  db:"Participación en foros · Reciprocidad en foros"}
+];
+const objs=document.getElementById('objs');
+O.forEach((o,k)=>{const b=document.createElement('button'); b.className='ob card '+o.c; b.setAttribute('data-tilt','');
+ b.innerHTML=`<span class="k">Objetivo ${k+1}</span><b>${o.s}</b>`; b.onclick=()=>pick(k); objs.appendChild(b);});
+const KEY=[["A","Audiencia","#1f4e8c"],["B","Conducta","#c39a3e"],["C","Condición","#4a5a70"],["D","Grado o criterio","#2e8b57"]];
+function pick(k){const o=O[k]; document.querySelectorAll('.ob').forEach((b,j)=>b.classList.toggle('on',j===k));
+ document.getElementById('det').innerHTML=`<div style="display:flex;gap:12px;align-items:center" class="${o.c}"><span class="num bg-c">${k+1}</span><div><div class="muted" style="font-size:12px;font-weight:700">${o.m}</div><div style="font-weight:800;color:var(--navy);font-size:18px">${o.s}</div></div></div>
+ <div class="abcd" id="abcd">${o.abcd.map(x=>`<span class="${x[0]}" data-k="${x[0]}">${x[1]}</span>`).join(' ')}</div>
+ <div class="keys">${KEY.map(x=>`<button data-k="${x[0]}"><i style="background:${x[2]}"></i>${x[0]} · ${x[1]}</button>`).join('')}</div>
+ <div class="fields">
+  <div class="fd"><small>Conducta observable</small><div>${o.co}</div></div>
+  <div class="fd"><small>Actividad del EVA</small><div>${o.ac}</div></div>
+  <div class="fd"><small>Evidencia prevista</small><div>${o.ev}</div></div>
+  <div class="fd"><small>Métrica de seguimiento</small><div>${o.me}</div></div>
+  <div class="fd"><small>Instrumento</small><div>${o.in}</div></div>
+  <div class="fd ok"><small>Criterio de logro</small><div>${o.cr}</div></div>
+  <div class="fd gold" style="grid-column:span 2"><small>Recurso preparado para medirlo</small><div>${o.re}</div></div>
+ </div>
+ <div class="dash"><span class="pill">Dashboard 3.5</span> Se visualizará en: <b>${o.db}</b> · <a href="${DASH}" target="_blank" rel="noopener">Abrir dashboard en Polymer ↗</a></div>`;
+ document.querySelectorAll('.keys button').forEach(b=>{const on=()=>document.querySelectorAll('#abcd span').forEach(s=>s.classList.toggle('hl',s.dataset.k===b.dataset.k)); b.onmouseenter=on; b.onfocus=on; b.onmouseleave=()=>document.querySelectorAll('#abcd span').forEach(s=>s.classList.remove('hl'));});
+ document.querySelectorAll('#abcd span').forEach(s=>{s.onmouseenter=()=>s.classList.add('hl'); s.onmouseleave=()=>s.classList.remove('hl'); s.title=KEY.find(x=>x[0]===s.dataset.k)[1];});}
+document.getElementById('tbl').innerHTML=`<table><thead><tr><th>Objetivo de aprendizaje (ABCD)</th><th>Conducta observable</th><th>Actividad del EVA</th><th>Evidencia prevista</th><th>Métrica de seguimiento</th><th>Instrumento</th><th>Criterio de logro</th><th>Recurso preparado</th></tr></thead><tbody>${O.map((o,k)=>`<tr><td>${k+1}. ${o.abcd.map(x=>x[1]).join(' ')}</td><td>${o.co}</td><td>${o.ac}</td><td>${o.ev}</td><td>${o.me}</td><td>${o.in}</td><td>${o.cr}</td><td>${o.re}</td></tr>`).join('')}</tbody></table>`;
+const root=document.getElementById('root');
+document.getElementById('vC').onclick=e=>{root.classList.remove('showtable'); e.target.classList.add('on'); document.getElementById('vT').classList.remove('on');};
+document.getElementById('vT').onclick=e=>{root.classList.add('showtable'); e.target.classList.add('on'); document.getElementById('vC').classList.remove('on');};
+pick(0); MA.tilt(); MA.stagger('.ob',60);
+</script>
+</body>
+</html>

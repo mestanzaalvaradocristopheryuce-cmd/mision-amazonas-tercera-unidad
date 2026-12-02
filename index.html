@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Amazonas · Tercer Avance · Productos interactivos</title>
+<meta name="description" content="Productos interactivos del Tercer Avance del plan educomunicativo Misión Amazonas (UNTRM).">
+<link rel="stylesheet" href="/base.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.p{display:block;padding:18px;text-decoration:none;color:inherit;border-top:4px solid var(--c)}
+.p .k{font-size:11.5px;font-weight:700;color:var(--muted)}
+.p h2{margin:6px 0 6px;font-size:17px;color:var(--navy);line-height:1.2}
+.p p{margin:0;font-size:13px;color:var(--slate)}
+.p .go{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--blue)}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">UNTRM · Ciencias de la Educación y Comunicación · IV ciclo, 2026-II</div>
+  <header class="top">
+    <h1>Misión Amazonas · Tercer Avance<span class="sub">Planificación estratégica, seguimiento y evaluación del EVA</span></h1>
+    <div class="chips"><span class="chip">EVA para 6.º grado de primaria</span><span class="chip gold">Canvas · Google Classroom · Genially</span></div>
+  </header>
+  <div class="intro">Versiones interactivas de los productos del Tercer Avance del plan <b>«Plan de estrategia educomunicativa para fortalecer la identidad cultural y la valoración del patrimonio de Amazonas en estudiantes de educación primaria»</b>.</div>
+  <section class="grid">
+    <a class="p card lift c1" href="/planificacion" data-tilt><span class="k">3.1.1 · Sesión 21</span><h2>Cinco etapas de planificación</h2><p>Esquema de los cinco pasos, del diagnóstico a la medición y contingencia.</p><span class="go">Abrir →</span></a>
+    <a class="p card lift c2" href="/gantt" data-tilt><span class="k">3.1.2 · Sesión 21</span><h2>Diagrama de Gantt</h2><p>Fases, semanas y productos del semestre 2026-II.</p><span class="go">Abrir →</span></a>
+    <a class="p card lift c3" href="/canales" data-tilt><span class="k">3.2 · Sesión 22</span><h2>Matriz de canales</h2><p>Ocho canales: público, momento, uso y funcionamiento.</p><span class="go">Abrir →</span></a>
+    <a class="p card lift c4" href="/roles" data-tilt><span class="k">3.3 · Sesión 22</span><h2>Matriz de roles</h2><p>Siete roles compartidos y canales asignados.</p><span class="go">Abrir →</span></a>
+    <a class="p card lift c5" href="/metricas" data-tilt><span class="k">3.4 · Sesión 23</span><h2>Métricas de interacción</h2><p>Cinco dimensiones, indicadores e instrumentos.</p><span class="go">Abrir →</span></a>
+    <a class="p card lift c6" href="/objetivos-aprendizaje" data-tilt><span class="k">3.6 · Sesiones 25 a 27</span><h2>Objetivos de aprendizaje</h2><p>Matriz ABCD con métricas, instrumentos y criterios de logro.</p><span class="go">Abrir →</span></a>
+  </section>
+  <p class="muted" style="font-size:13px;margin-top:16px">El dashboard de seguimiento (3.5) está publicado en Polymer: <a class="back" href="https://v3.polymersearch.com/mestanzaalvaradocristopheryuce/mision-amazonas-dashboard" target="_blank" rel="noopener">abrir dashboard ↗</a></p>
+  <footer class="foot">
+    <span>Responsables: <b>Cristopher Yucef Mestanza Alvarado</b> y <b>Max Franco Zumaeta Vasquez</b></span>
+    <span>Docente: <b>Mag. Hans R. Richard Reina Marín</b></span>
+  </footer>
+</div>
+<script src="/ui.js"></script>
+<script>MA.tilt(); MA.stagger('.p',70);</script>
+</body>
+</html>
